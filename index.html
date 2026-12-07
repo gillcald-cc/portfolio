@@ -98,13 +98,24 @@ nav,section>div,footer>div{padding-left:22px!important;padding-right:22px!import
 var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
 (function(){var bar=document.getElementById('bar');function sb(){bar.style.boxShadow=window.scrollY>8?'0 1px 0 #111111':'none'}window.addEventListener('scroll',sb,{passive:true});sb();})();
 (function(){
-  var n=0, ball=document.getElementById('ball'), sh=document.getElementById('ballshadow'), hero=document.querySelector('.ballbox')||document.getElementById('top');
-  function replay(){ n++; ball.style.animationName=(n%2?'rollin2':'rollin')+',float'; sh.style.animationName=(n%2?'shin2':'shin')+',shadowfloat'; }
+  var ball=document.getElementById('ball'), sh=document.getElementById('ballshadow'), box=document.querySelector('.ballbox')||document.getElementById('top');
+  var ba=ball.style.animation, sa=sh.style.animation;
+  function replay(){
+    ball.style.animation='none'; sh.style.animation='none';
+    void ball.offsetWidth; void sh.offsetWidth;
+    ball.style.animation=ba; sh.style.animation=sa;
+  }
   ball.addEventListener('click', replay);
-  if('IntersectionObserver' in window){ var away=false;
-    new IntersectionObserver(function(es){ var e=es[0];
-      if(!e.isIntersecting) away=true; else if(away && e.intersectionRatio>0){ away=false; replay(); }
-    },{threshold:[0]}).observe(hero); }
+  var away=false, ticking=false;
+  function check(){
+    ticking=false;
+    var r=box.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+    var visible=r.bottom>0 && r.top<vh;
+    if(!visible) away=true;
+    else if(away){ away=false; replay(); }
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(check); } },{passive:true});
+  window.addEventListener('touchend',function(){ setTimeout(check,50); },{passive:true});
 })();
 (function(){
   if(!window.matchMedia || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
