@@ -32,7 +32,7 @@ a{color:inherit}
 <style>
 body{background:#F4EFE4}
 .titlelink{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.titlelink span{display:inline-block;font-size:.8em;transition:transform .2s}.titlelink:hover span{transform:translate(3px,-3px)}
-.frame.playing .scrollshot{transform:translateY(calc(-100% + var(--vh)));transition:transform var(--dur,9s) linear}
+@keyframes shotloop{0%,6%{transform:translateY(0)}80%,86%{transform:translateY(calc(-100% + var(--vh)));animation-timing-function:ease-in-out}100%{transform:translateY(0)}}.frame:hover .scrollshot,.frame.playing .scrollshot{transform:none;transition:none;animation:shotloop calc(var(--dur,9s) * 1.35) linear infinite}@media (prefers-reduced-motion:reduce){.frame .scrollshot{animation:none!important}}
 @media (max-width:860px){
 .hero{grid-template-columns:1fr!important;padding:30px 22px 60px!important}
 .h1{font-size:50px!important;letter-spacing:-2px!important}
