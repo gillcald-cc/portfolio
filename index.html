@@ -31,6 +31,7 @@ a{color:inherit}
 </style>
 <style>
 body{background:#F4EFE4}
+.frame.playing .scrollshot{transform:translateY(calc(-100% + var(--vh)));transition:transform var(--dur,9s) linear}
 @media (max-width:860px){
 .hero{grid-template-columns:1fr!important;padding:30px 22px 60px!important}
 .h1{font-size:50px!important;letter-spacing:-2px!important}
@@ -106,23 +107,13 @@ var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=t
     },{threshold:[0,0.3]}).observe(hero); }
 })();
 (function(){
-  if(!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
-  var shots=[].slice.call(document.querySelectorAll('.scrollshot'));
-  [].forEach.call(document.querySelectorAll('#work p'),function(p){ if(p.textContent.indexOf('Hover over a website')===0) p.textContent='Keep scrolling to see each website.'; });
-  shots.forEach(function(im){ im.style.transition='none'; im.style.willChange='transform'; });
-  var ticking=false;
-  function update(){
-    ticking=false; var vh=window.innerHeight;
-    shots.forEach(function(im){
-      var box=im.parentNode, r=box.getBoundingClientRect(), travel=im.offsetHeight-box.clientHeight;
-      if(travel<=0) return;
-      var p=(vh*0.85-r.top)/(vh*0.7); p=Math.max(0,Math.min(1,p));
-      im.style.transform='translateY('+(-p*travel)+'px)';
-    });
-  }
-  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll);
-  shots.forEach(function(im){ im.addEventListener('load',onScroll); }); update();
+  if(!window.matchMedia || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+  [].forEach.call(document.querySelectorAll('#work p'),function(p){ if(p.textContent.indexOf('Hover over a website')===0) p.textContent='Each website scrolls on its own when you reach it.'; });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting && e.intersectionRatio>=0.6) e.target.classList.add('playing');
+    else if(!e.isIntersecting) e.target.classList.remove('playing');
+  }); },{threshold:[0,0.6]});
+  [].forEach.call(document.querySelectorAll('.frame'),function(f){ io.observe(f); });
 })();
 </script>
 </body>
