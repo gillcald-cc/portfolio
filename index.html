@@ -103,8 +103,8 @@ var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=t
   ball.addEventListener('click', replay);
   if('IntersectionObserver' in window){ var away=false;
     new IntersectionObserver(function(es){ var e=es[0];
-      if(!e.isIntersecting) away=true; else if(away && e.intersectionRatio>=0.3){ away=false; replay(); }
-    },{threshold:[0,0.3]}).observe(hero); }
+      if(!e.isIntersecting) away=true; else if(away && e.intersectionRatio>0){ away=false; replay(); }
+    },{threshold:[0]}).observe(hero); }
 })();
 (function(){
   if(!window.matchMedia || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
