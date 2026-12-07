@@ -94,13 +94,32 @@ nav,section>div,footer>div{padding-left:22px!important;padding-right:22px!import
 var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
 (function(){var bar=document.getElementById('bar');function sb(){bar.style.boxShadow=window.scrollY>8?'0 1px 0 #111111':'none'}window.addEventListener('scroll',sb,{passive:true});sb();})();
 (function(){
-  var n=0, ball=document.getElementById('ball'), sh=document.getElementById('ballshadow'), hero=document.getElementById('top');
+  var n=0, ball=document.getElementById('ball'), sh=document.getElementById('ballshadow'), hero=document.querySelector('.ballbox')||document.getElementById('top');
   function replay(){ n++; ball.style.animationName=(n%2?'rollin2':'rollin')+',float'; sh.style.animationName=(n%2?'shin2':'shin')+',shadowfloat'; }
   ball.addEventListener('click', replay);
   if('IntersectionObserver' in window){ var away=false;
     new IntersectionObserver(function(es){ var e=es[0];
-      if(!e.isIntersecting) away=true; else if(away && e.intersectionRatio>0.5){ away=false; replay(); }
-    },{threshold:[0,0.5]}).observe(hero); }
+      if(!e.isIntersecting) away=true; else if(away && e.intersectionRatio>=0.3){ away=false; replay(); }
+    },{threshold:[0,0.3]}).observe(hero); }
+})();
+(function(){
+  if(!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+  var shots=[].slice.call(document.querySelectorAll('.scrollshot'));
+  [].forEach.call(document.querySelectorAll('#work p'),function(p){ if(p.textContent.indexOf('Hover over a website')===0) p.textContent='Keep scrolling to see each website.'; });
+  shots.forEach(function(im){ im.style.transition='none'; im.style.willChange='transform'; });
+  var ticking=false;
+  function update(){
+    ticking=false; var vh=window.innerHeight;
+    shots.forEach(function(im){
+      var box=im.parentNode, r=box.getBoundingClientRect(), travel=im.offsetHeight-box.clientHeight;
+      if(travel<=0) return;
+      var p=(vh*0.85-r.top)/(vh*0.7); p=Math.max(0,Math.min(1,p));
+      im.style.transform='translateY('+(-p*travel)+'px)';
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll);
+  shots.forEach(function(im){ im.addEventListener('load',onScroll); }); update();
 })();
 </script>
 </body>
