@@ -5,6 +5,9 @@ FN:Gillian Caldwell
 TITLE:Web designer
 TEL;TYPE=CELL:+27741608657
 EMAIL:gillcald@gmail.com
-URL:https://gillcald-cc.github.io/portfolio/
+item1.URL:https://gillcald-cc.github.io/portfolio/
+item1.X-ABLabel:Portfolio
+item2.URL:https://gillcald-cc.github.io/portfolio/businesscard/
+item2.X-ABLabel:Business card
 ADR;TYPE=WORK:;;;Knysna;;;South Africa
 END:VCARD
